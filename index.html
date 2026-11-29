@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#b8e6a1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="爱豆语音条">
+  <meta name="description" content="收藏和播放你最喜欢的爱豆语音">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>爱豆语音条</title>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <div id="patternLayer" class="pattern-layer" aria-hidden="true"></div>
+
+    <main id="homeView" class="view home-view">
+      <header class="home-header">
+        <div>
+          <h1>语音条</h1>
+          <p id="voiceSummary">共 0 条 · 点一下就能听</p>
+        </div>
+        <div class="header-actions">
+          <button id="profileBtn" class="icon-btn glass" aria-label="打开个人主页">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.4 4-6.4 8-6.4s7.2 2 8 6.4"/></svg>
+          </button>
+          <button id="addBtn" class="icon-btn theme-button" aria-label="添加语音条">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="voiceList" class="voice-list" aria-live="polite"></section>
+      <section id="emptyState" class="empty-state">
+        <div class="empty-art">♫</div>
+        <h2>这里还没有语音条</h2>
+        <p>导入手机里的视频或音频，把喜欢的声音留在身边。</p>
+        <button id="emptyAddBtn" class="primary-pill theme-button">添加第一条</button>
+      </section>
+    </main>
+
+    <main id="profileView" class="view profile-view" hidden>
+      <header class="profile-header">
+        <button id="backBtn" class="icon-btn glass" aria-label="返回语音条主页">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <h1>个人主页</h1>
+        <span class="header-spacer"></span>
+      </header>
+
+      <section class="profile-hero">
+        <label id="profileAvatarBtn" class="profile-avatar" for="profileAvatarInput" role="button" tabindex="0" aria-label="更换主页头像">
+          <span id="profileAvatarText">爱</span>
+          <img id="profileAvatarImg" alt="" hidden>
+          <span class="camera-badge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h3l1.2-2h5.6L14 7h3v9H3z"/><circle cx="10" cy="11.5" r="2.8"/></svg></span>
+        </label>
+        <input id="profileAvatarInput" type="file" accept="image/*" hidden>
+        <p class="avatar-hint">点击头像，从相册更换</p>
+        <h2 id="heroNickname">我的爱豆小窝</h2>
+        <p id="heroSignature">每天都要听 TA 说晚安</p>
+      </section>
+
+      <section class="stats-card card">
+        <div><strong id="statCount">0</strong><span>语音条</span></div>
+        <i></i>
+        <div><strong id="statDuration">0:00</strong><span>总时长</span></div>
+        <i></i>
+        <div><strong id="statIdols">1</strong><span>我的爱豆</span></div>
+      </section>
+
+      <section class="info-card card">
+        <button class="info-row" data-field="nickname"><span>昵称</span><b id="infoNickname">我的爱豆小窝</b><em>›</em></button>
+        <button class="info-row" data-field="signature"><span>个性签名</span><b id="infoSignature">每天都要听 TA 说晚安</b><em>›</em></button>
+        <button class="info-row" data-field="idolName"><span>爱豆名字</span><b id="infoIdol">丸丸龙</b><em>›</em></button>
+      </section>
+
+      <section class="theme-card card">
+        <h3>主题颜色</h3>
+        <div class="segments">
+          <button id="bgSegment" class="active"><i id="bgDot"></i>背景颜色</button>
+          <button id="btnSegment"><i id="btnDot"></i>按钮颜色</button>
+        </div>
+        <div id="svPicker" class="sv-picker" role="slider" aria-label="颜色饱和度与明度"><span id="svThumb"></span></div>
+        <div id="huePicker" class="hue-picker" role="slider" aria-label="颜色色相"><span id="hueThumb"></span></div>
+      </section>
+
+      <section class="pattern-card card">
+        <h3>爱豆属性 · 背景花纹</h3>
+        <div class="pattern-options">
+          <button data-pattern="none">无花纹</button>
+          <button data-pattern="dog">狗爪</button>
+          <button data-pattern="cat">猫爪</button>
+        </div>
+        <p>选择一个 emoji，或输入你喜欢的任意 emoji 铺满背景</p>
+        <div class="emoji-row" id="emojiRow"></div>
+        <label class="emoji-custom"><span>自选 emoji</span><input id="emojiInput" inputmode="text" maxlength="8" placeholder="点这里输入"></label>
+        <div id="emojiLayoutPanel" class="emoji-layout-panel">
+          <span class="layout-label">排布方式</span>
+          <div class="layout-options">
+            <button data-layout="grid"><i class="layout-demo demo-grid">● ●<br> ● ●</i><b>整齐</b></button>
+            <button data-layout="mixed"><i class="layout-demo demo-mixed">●　•<br>　◉</i><b>大小混合</b></button>
+            <button data-layout="scatter"><i class="layout-demo demo-scatter">•　●<br>　 •　</i><b>自然散落</b></button>
+            <button data-layout="rings"><i class="layout-demo demo-rings">◌</i><b>圆环</b></button>
+          </div>
+        </div>
+      </section>
+
+      <div class="profile-actions">
+        <button id="resetThemeBtn" class="secondary-pill">恢复默认</button>
+        <button id="saveProfileBtn" class="primary-pill theme-button">保存</button>
+      </div>
+      <p class="save-note">修改会实时预览，点击保存后保留到下次打开。</p>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <section id="importModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="importTitle">
+      <div class="modal-handle"></div>
+      <h2 id="importTitle">添加语音条</h2>
+      <p class="modal-intro">选择视频或音频。文件只保存在这台设备的浏览器中。</p>
+      <label class="file-drop" id="mediaFileLabel">
+        <input id="mediaFileInput" type="file" accept="audio/*,video/*,.mp4,.m4a,.mp3,.wav,.aac" hidden>
+        <span class="file-icon">＋</span>
+        <strong id="filePrompt">选择视频或音频</strong>
+        <small id="fileMeta">支持 MP4、M4A、MP3、WAV 等</small>
+      </label>
+      <label class="field"><span>备注名字</span><input id="voiceNameInput" maxlength="40" placeholder="例如：晚安，好梦"></label>
+      <label class="avatar-picker"><span>专属头像（可选）</span><input id="voiceAvatarInput" type="file" accept="image/*"><small id="avatarFileName">从相册选择图片</small></label>
+      <div class="modal-actions"><button class="cancel-btn" data-close-modal>取消</button><button id="importSaveBtn" class="theme-button" disabled>保存语音条</button></div>
+    </section>
+
+    <section id="editModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <div class="modal-handle"></div>
+      <h2 id="editTitle">编辑语音条</h2>
+      <label class="field"><span>备注名字</span><input id="editNameInput" maxlength="40"></label>
+      <label class="avatar-picker"><span>更换头像</span><input id="editAvatarInput" type="file" accept="image/*"><small>留空则保持原头像</small></label>
+      <button id="deleteVoiceBtn" class="danger-btn">删除这条语音</button>
+      <div class="modal-actions"><button class="cancel-btn" data-close-modal>取消</button><button id="editSaveBtn" class="theme-button">保存修改</button></div>
+    </section>
+
+    <section id="textModal" class="modal compact" hidden role="dialog" aria-modal="true" aria-labelledby="textModalTitle">
+      <div class="modal-handle"></div>
+      <h2 id="textModalTitle">编辑资料</h2>
+      <label class="field"><span id="textFieldLabel">内容</span><input id="textFieldInput" maxlength="60"></label>
+      <div class="modal-actions"><button class="cancel-btn" data-close-modal>取消</button><button id="textSaveBtn" class="theme-button">完成</button></div>
+    </section>
+
+    <section id="cropModal" class="modal crop-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+      <div class="modal-handle"></div>
+      <h2 id="cropTitle">调整头像</h2>
+      <p class="modal-intro">拖动照片调整位置，用滑杆放大或缩小；圆圈内就是最终头像。</p>
+      <div id="cropStage" class="crop-stage">
+        <img id="cropImage" alt="头像裁剪预览" draggable="false">
+        <div class="crop-shade" aria-hidden="true"></div>
+        <div class="crop-ring" aria-hidden="true"></div>
+      </div>
+      <label class="zoom-control"><span>小</span><input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1" aria-label="头像缩放"><span>大</span></label>
+      <button id="cropResetBtn" class="crop-reset">重新居中</button>
+      <div class="modal-actions"><button id="cropCancelBtn" class="cancel-btn">取消</button><button id="cropSaveBtn" class="theme-button">使用这个头像</button></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
