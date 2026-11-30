@@ -191,9 +191,22 @@
       <button id="cropResetBtn" class="crop-reset">重新居中</button>
       <div class="modal-actions"><button id="cropCancelBtn" class="cancel-btn">取消</button><button id="cropSaveBtn" class="theme-button">使用这个头像</button></div>
     </section>
+
+    <section id="wallpaperCropModal" class="modal wallpaper-crop-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wallpaperCropTitle">
+      <div class="modal-handle"></div>
+      <h2 id="wallpaperCropTitle">调整背景图片</h2>
+      <p class="modal-intro">这里模拟手机屏幕。拖动照片调整位置，用滑杆缩放，确认人物或主体完整显示。</p>
+      <div id="wallpaperCropStage" class="wallpaper-crop-stage">
+        <img id="wallpaperCropImage" alt="背景图片预览" draggable="false">
+        <div class="wallpaper-crop-frame" aria-hidden="true"></div>
+      </div>
+      <label class="zoom-control"><span>小</span><input id="wallpaperCropZoom" type="range" min="1" max="3" step="0.01" value="1" aria-label="背景图片缩放"><span>大</span></label>
+      <button id="wallpaperCropResetBtn" class="crop-reset">重新居中</button>
+      <div class="modal-actions"><button id="wallpaperCropCancelBtn" class="cancel-btn">取消</button><button id="wallpaperCropSaveBtn" class="theme-button">使用这个背景</button></div>
+    </section>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
