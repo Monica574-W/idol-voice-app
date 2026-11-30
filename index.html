@@ -16,6 +16,7 @@
 </head>
 <body>
   <div id="app" class="app-shell">
+    <div id="photoLayer" class="photo-layer" aria-hidden="true"></div>
     <div id="patternLayer" class="pattern-layer" aria-hidden="true"></div>
 
     <main id="homeView" class="view home-view">
@@ -86,6 +87,24 @@
         </div>
         <div id="svPicker" class="sv-picker" role="slider" aria-label="颜色饱和度与明度"><span id="svThumb"></span></div>
         <div id="huePicker" class="hue-picker" role="slider" aria-label="颜色色相"><span id="hueThumb"></span></div>
+      </section>
+
+      <section class="background-card card">
+        <h3>背景图片</h3>
+        <div class="background-photo-row">
+          <label id="backgroundImagePreview" class="background-image-preview" for="backgroundImageInput">
+            <span>＋</span><small>从相册导入</small>
+          </label>
+          <input id="backgroundImageInput" type="file" accept="image/*" hidden>
+          <div class="background-photo-actions">
+            <p>照片会铺满主页，底下仍保留你选择的主色调和 emoji。</p>
+            <button id="removeBackgroundImageBtn" type="button">移除图片</button>
+          </div>
+        </div>
+        <label class="background-opacity-row">
+          <span>图片透明度</span><b id="backgroundOpacityValue">75%</b>
+          <input id="backgroundOpacity" type="range" min="0" max="100" step="1" value="75">
+        </label>
       </section>
 
       <section class="pattern-card card">
@@ -175,6 +194,6 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
