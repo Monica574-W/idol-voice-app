@@ -1,5 +1,5 @@
-const CACHE='idol-voice-v8';
-const ASSETS=['./','./index.html','./styles.css','./app.js?v=7','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./icon-512.png'];
+const CACHE='idol-voice-v9';
+const ASSETS=['./','./index.html','./styles.css','./app.js?v=8','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())
