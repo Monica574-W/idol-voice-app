@@ -130,6 +130,7 @@
       </label>
       <label class="field"><span>备注名字</span><input id="voiceNameInput" maxlength="40" placeholder="例如：晚安，好梦"></label>
       <label class="avatar-picker"><span>专属头像（可选）</span><input id="voiceAvatarInput" type="file" accept="image/*"><small id="avatarFileName">从相册选择图片</small></label>
+      <div id="importError" class="import-error" hidden role="alert"></div>
       <div class="modal-actions"><button class="cancel-btn" data-close-modal>取消</button><button id="importSaveBtn" class="theme-button" disabled>保存语音条</button></div>
     </section>
 
@@ -165,6 +166,6 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
